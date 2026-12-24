@@ -1,0 +1,32 @@
+name: CSV Validation CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "release/**"
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate CSV and Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate practice CSV
+        run: python scripts/validate_csv.py data/practice-data.csv
