@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Accept valid CSV with 24 records and exit code 0","PASS: CSV validation successful (24 data rows). Exit code: 0",PASS,"python3 scripts/validate_csv.py data/practice-data.csv"
+T02,Missing or empty input,"Reject missing file with exit code 1","FAIL: File not found: data/missing.csv. Exit code: 1",PASS,"python3 scripts/validate_csv.py data/missing.csv"
+T03,Constraint violation,"Reject negative duration with exit code 1","FAIL: CSV validation failed. Row 2: Invalid duration. Exit code: 1",PASS,"python3 scripts/validate_csv.py data/invalid-practice-data.csv"
